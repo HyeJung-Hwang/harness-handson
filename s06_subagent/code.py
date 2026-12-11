@@ -32,7 +32,9 @@ try:
 except ImportError:
     pass
 
-from anthropic import Anthropic
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from llm_provider import make_client  # LLM_PROVIDER=openai -> OpenAI API
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -40,7 +42,7 @@ if os.getenv("ANTHROPIC_BASE_URL"):
     os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
 
 WORKDIR = Path.cwd()
-client = Anthropic(base_url=os.getenv("ANTHROPIC_BASE_URL"))
+client = make_client()
 MODEL = os.environ["MODEL_ID"]
 
 ENVIRONMENT_PROMPT = (

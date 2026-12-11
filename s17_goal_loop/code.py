@@ -830,7 +830,8 @@ class AgentSession:
 
 def make_live_session(workdir: Path) -> AgentSession:
     try:
-        from anthropic import Anthropic
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from llm_provider import make_client  # LLM_PROVIDER=openai -> OpenAI API
         from dotenv import load_dotenv
     except ImportError as error:
         raise GoalError(
@@ -848,7 +849,7 @@ def make_live_session(workdir: Path) -> AgentSession:
     )
     if os.getenv("ANTHROPIC_BASE_URL"):
         os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
-    client = Anthropic(base_url=os.getenv("ANTHROPIC_BASE_URL"))
+    client = make_client()
     evaluator = PromptGoalEvaluator(client=client, model=evaluator_model)
     block_cap = int(
         os.getenv(

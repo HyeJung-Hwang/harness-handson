@@ -16,7 +16,9 @@ import subprocess
 from pathlib import Path
 
 import yaml
-from anthropic import Anthropic
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from llm_provider import make_client  # LLM_PROVIDER=openai -> OpenAI API
 from dotenv import load_dotenv
 
 try:
@@ -36,7 +38,7 @@ if os.getenv("ANTHROPIC_BASE_URL"):
 WORKDIR = Path.cwd()
 MEMORY_DIR = WORKDIR / ".memory"
 MEMORY_INDEX = MEMORY_DIR / "MEMORY.md"
-client = Anthropic(base_url=os.getenv("ANTHROPIC_BASE_URL"))
+client = make_client()
 MODEL = os.environ["MODEL_ID"]
 ENVIRONMENT_PROMPT = (
     "Windows: the bash tool runs through cmd.exe; use cmd.exe syntax, not Unix "

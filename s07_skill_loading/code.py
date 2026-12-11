@@ -35,7 +35,9 @@ try:
 except ImportError:
     pass
 
-from anthropic import Anthropic
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from llm_provider import make_client  # LLM_PROVIDER=openai -> OpenAI API
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -44,7 +46,7 @@ if os.getenv("ANTHROPIC_BASE_URL"):
 
 WORKDIR = Path.cwd()
 SKILLS_DIR = WORKDIR / "skills"
-client = Anthropic(base_url=os.getenv("ANTHROPIC_BASE_URL"))
+client = make_client()
 MODEL = os.environ["MODEL_ID"]
 ENVIRONMENT_PROMPT = (
     "Windows: the bash tool runs through cmd.exe; use cmd.exe syntax, not Unix "
